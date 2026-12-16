@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Transletert",
+  "version": "1.0.0",
+  "description": "Translates Telegram Web messages between 200 languages with a model that runs on your own computer.",
+  "minimum_chrome_version": "123",
+  "permissions": ["offscreen", "storage", "unlimitedStorage", "scripting"],
+  "host_permissions": ["https://web.telegram.org/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Transletert" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://web.telegram.org/*"],
+      "js": ["langs.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" }
+}

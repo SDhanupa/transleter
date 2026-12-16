@@ -1,0 +1,12 @@
+.transletert {
+  display: block;
+  margin: 4px 0 2px;
+  padding-inline-start: 8px;
+  border-inline-start: 2px solid #0f9d8a;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.transletert-busy { opacity: 0.75; }
+.transletert-failed { border-color: #d14343; }
